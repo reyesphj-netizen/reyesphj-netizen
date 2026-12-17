@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12 cartas de amor para Yoselin</title>
+<meta name="claude:search" content="Doce cartas de amor para Yoselin en estilo pixel art. Se toca cada sobre para leer su mensaje bajo un cielo nocturno morado, con música opcional.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit;margin:0}
+body{background:linear-gradient(#08041f,#130a3d 70%,#2a1260) fixed #08041f;color:#ffe6f7;font-family:'Pixelify Sans',monospace;text-align:center;min-height:100vh;overflow-x:hidden}
+#cielo{position:fixed;inset:0;pointer-events:none}
+#cielo i{position:absolute;width:3px;height:3px;background:#fff;animation:t 3s steps(3) infinite}
+@keyframes t{50%{opacity:.15}}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:16px 20px;border-bottom:2px solid #6b3aa8;position:relative}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid #ff7ad0;outline-offset:4px}
+main{position:relative;max-width:980px;margin:auto;padding:24px 16px}
+.luna{width:90px;height:90px;border-radius:50%;margin:0 auto 12px;background:radial-gradient(circle at 35% 40%,#c79cf0 12%,#0000 13%),radial-gradient(circle at 65% 65%,#c79cf0 16%,#0000 17%),#f1d9fb;box-shadow:0 0 35px #b77be8}
+h1{font-size:clamp(2rem,7vw,4rem);text-shadow:0 0 16px #ff4fc3}
+.sub{color:#f3b9e4;font-size:1.2rem;margin:8px 0 30px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 36px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr);gap:22px}}
+.sobre{display:block;width:100%}
+.papel{display:block;position:relative;aspect-ratio:3/2;border:4px solid #a43a9e;border-radius:8px;box-shadow:0 0 14px #c23fb5;background:linear-gradient(to top right,#0000 49%,#d98acb 50%,#0000 51%) left/50% 100% no-repeat,linear-gradient(to top left,#0000 49%,#d98acb 50%,#0000 51%) right/50% 100% no-repeat,#fbe3f0;transition:transform .2s}
+.papel::after{content:"♥";position:absolute;inset:0;display:grid;place-items:center;font:2.6rem serif;color:#c4146f}
+.sobre:hover .papel{transform:translateY(-6px) rotate(-2deg)}
+.num{display:inline-block;margin-top:10px;padding:3px 22px;border:2px solid #b455b0;border-radius:20px}
+.leida .papel{background-color:#e9b8dd}
+.leida .papel::after{content:"♡"}
+footer{color:#ff9bd8;padding:30px 16px;font-size:1.1rem;position:relative}
+dialog{margin:auto;width:min(90vw,460px);padding:34px 28px;background:#fbe3f0;color:#3a0d4d;border:5px solid #c4146f;border-radius:10px;font:inherit;line-height:1.6}
+dialog::backdrop{background:#08041fd9}
+dialog h2{color:#c4146f;margin-bottom:14px}
+dialog p{font-size:1.2rem;margin-bottom:20px}
+dialog button{background:#c4146f;color:#fff;padding:8px 22px;border-radius:20px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="cielo" aria-hidden="true"></div>
+<header><span>💗 Para mi Yoselin ♡</span><button id="musica" aria-pressed="false">♫ Reproducir música: no</button></header>
+<main>
+<div class="luna" aria-hidden="true"></div>
+<h1>♥ 12 Cartas de Amor ♥</h1>
+<p class="sub">Pequeños mensajes, grandes sentimientos… ♡</p>
+<div class="grid" id="grid"></div>
+</main>
+<footer>Gracias por existir, por hacerme sonreír y por ser tú. ♡</footer>
+<dialog id="carta" aria-labelledby="t"><h2 id="t"></h2><p id="x"></p><form method="dialog"><button>Cerrar carta</button></form></dialog>
+<script>
+const cartas=[
+"Si estás leyendo esto, quiero que sepas que pensar en ti es una de las partes más bonitas de mi día.",
+"Tu sonrisa tiene algo especial: cuando aparece, todo lo demás pesa un poco menos.",
+"Me gusta cómo eres, sin adornos. Lo que más me encanta de ti es justamente que eres tú.",
+"Hay personas que iluminan sin darse cuenta. Tú eres una de ellas.",
+"Ojalá pudieras verte como yo te veo. Entenderías por qué te hablo con tanto cariño.",
+"Contigo hasta una conversación sencilla se vuelve un recuerdo que quiero guardar.",
+"Cuando mire la luna, me acordaré de ti: bonita, serena y capaz de alumbrar mi noche.",
+"Deseo que la vida te devuelva toda la ternura que tú dejas en los demás.",
+"En tus días difíciles, recuerda que hay alguien que cree en ti y quiere verte bien.",
+"No necesito una fecha especial para decirte que me importas. Hoy también.",
+"Si pudiera regalarte algo, sería un cielo entero de momentos que te hagan feliz.",
+"Esta es la última carta, pero no lo último que quiero decirte. Te quiero, Yoselin."];
+const $=id=>document.getElementById(id);
+cartas.forEach((texto,i)=>{
+ const b=document.createElement('button');b.className='sobre';
+ b.innerHTML=`<span class="papel"></span><span class="num">Carta ${i+1}</span>`;
+ b.onclick=()=>{b.classList.add('leida');$('t').textContent=`Carta ${i+1}, para Yoselin`;$('x').textContent=texto;$('carta').showModal()};
+ $('grid').append(b)});
+for(let i=0;i<90;i++){const s=document.createElement('i');s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s`;$('cielo').append(s)}
+let audio,reloj,paso=0;
+const notas=[261.6,329.6,392,493.9,220,261.6,329.6,392,174.6,220,261.6,329.6,196,246.9,293.7,392];
+function nota(){const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type='triangle';o.frequency.value=notas[paso++%16]*2;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.001,t+1.2);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+1.2)}
+$('musica').onclick=e=>{
+ if(reloj){clearInterval(reloj);reloj=0}else{audio=audio||new AudioContext();audio.resume();nota();reloj=setInterval(nota,450)}
+ e.target.textContent='♫ Reproducir música: '+(reloj?'sí':'no');e.target.setAttribute('aria-pressed',!!reloj)};
+</script>
+</body>
+</html>
